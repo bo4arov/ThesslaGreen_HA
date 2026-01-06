@@ -15,6 +15,7 @@ class ControllerData:
     input: Dict[int, int] = field(default_factory=dict)
     coil: Dict[int, bool] = field(default_factory=dict)
     update_interval: float = 0.0
+    firmware_version: str = ""
 
 
 class ControllerException(Exception):
@@ -47,7 +48,7 @@ class ThesslaGreenModbusController:
             (4224, 1), (4320, 1), (4387, 1),
             (8192, 2), (8208, 1), (8222, 2), (8330, 2), (8444, 1)
         ]
-        self._input_blocks = [(16, 4), (22, 1)]
+        self._input_blocks = [(0, 5), (16, 4), (22, 1)]  # Added (0, 5) for firmware version
         self._coil_blocks = [(9, 3)]
 
     async def stop(self):
@@ -110,11 +111,19 @@ class ThesslaGreenModbusController:
                 except Exception as e:
                     raise ControllerException(f"Exception reading coils {start}-{start + count - 1}: {e}") from e
 
+            # Build firmware version string from input registers 0, 1, 4
+            major = data_input[0]
+            minor = data_input[1]
+            patch = data_input[4]
+            firmware_version = f"{major}.{minor}.{patch}"
+            _LOGGER.debug("Firmware version: %s", firmware_version)
+
             return ControllerData(
                 holding=data_holding,
                 input=data_input,
                 coil=data_coil,
-                update_interval=round(self._last_update_interval, 2)
+                update_interval=round(self._last_update_interval, 2),
+                firmware_version=firmware_version
             )
 
     async def write_register(self, address: int, value: int) -> bool:

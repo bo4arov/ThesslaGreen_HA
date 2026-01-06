@@ -58,6 +58,7 @@ class RekuperatorTrybSelect(SelectEntity):
             "name": "Rekuperator Thessla",
             "manufacturer": "Thessla Green",
             "model": "Modbus Rekuperator",
+            "sw_version": coordinator.safe_data.firmware_version,
         }
 
     @property
@@ -112,6 +113,7 @@ class RekuperatorSezonSelect(SelectEntity):
             "name": "Rekuperator Thessla",
             "manufacturer": "Thessla Green",
             "model": "Modbus Rekuperator",
+            "sw_version": coordinator.safe_data.firmware_version,
         }
 
     @property

@@ -45,6 +45,7 @@ class RekuperatorPredkoscNumber(NumberEntity):
             "name": "Rekuperator Thessla",
             "manufacturer": "Thessla Green",
             "model": "Modbus Rekuperator",
+            "sw_version": coordinator.safe_data.firmware_version,
         }
 
     @property
